@@ -125,6 +125,7 @@ if (fs.existsSync(path.join(__dirname, 'src/shpargalka.html'))) {
   shp = mathHTML(shp, 'shpargalka').replace(/<table/g, '<div class="tw"><table').replace(/<\/table>/g, '</table></div>');
 }
 put('SHPARG', shp);
+put('ENG', fs.existsSync(path.join(__dirname, 'src/english.html')) ? R('src/english.html').replace(/<table/g, '<div class="tw"><table').replace(/<\/table>/g, '</table></div>') : '');
 put('THEORY', theory); put('CHEATS', cheats);
 put('DATA', `<script>const QS=${JSON.stringify(QS).replace(/<\/script/g, '<\\/script')};const TOC=${JSON.stringify(toc)};const SPEC=${JSON.stringify(SPEC)};const EML="${EML}";</script>`);
 fs.mkdirSync(path.dirname(OUT), { recursive: true });

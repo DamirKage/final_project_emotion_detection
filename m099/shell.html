@@ -149,7 +149,7 @@ svg .a1{fill:var(--c1);fill-opacity:.15;stroke:none} svg .a2{fill:var(--c2);fill
 </defs></svg>
 
 <div class="top"><div class="in" id="nav">
-  <button data-v="home">Басты</button><button data-v="cheat">Шпаргалка</button><button data-v="theory">Теория</button><button data-v="test">Тест</button><button data-v="formulas">Формулалар</button>
+  <button data-v="home">Басты</button><button data-v="cheat">Шпаргалка</button><button data-v="eng">English</button><button data-v="theory">Теория</button><button data-v="test">Тест</button><button data-v="formulas">Формулалар</button>
 </div></div>
 
 <main id="v-home">
@@ -243,6 +243,11 @@ svg .a1{fill:var(--c1);fill-opacity:.15;stroke:none} svg .a2{fill:var(--c2);fill
   <div id="rev"></div>
 </main>
 
+<main id="v-eng" hidden>
+  <h1>English: когда что использовать</h1>
+<!--ENG-->
+</main>
+
 <main id="v-cheat" hidden>
   <h1>Шпаргалка</h1>
   <p class="lead">Ең керектісі бір бетте, қарапайым тілмен. Осыдан баста.</p>
@@ -296,7 +301,7 @@ let curH=null;
 function route(hh){const h=typeof hh==='string'?hh:(location.hash||'#home').slice(1);if(h===curH&&typeof hh!=='string')return;curH=h;const tp=TOC.find(t=>t.id===h);
   if(tp){show('theory');openTopic(tp.id)}
   else if(h==='theory'){show('theory');$('#tlist').hidden=false;$('#tview').hidden=true;renderTList()}
-  else if(h==='test'||h==='formulas'||h==='cheat'){show(h);if(h==='test')menu()}
+  else if(h==='test'||h==='formulas'||h==='cheat'||h==='eng'){show(h);if(h==='test')menu()}
   else{show('home');renderProg()}
   window.scrollTo(0,0)}
 function go(h){route(h);try{if(location.hash!=='#'+h)history.replaceState(null,'','#'+h)}catch(e){try{location.hash=h}catch(e2){}}}
