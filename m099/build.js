@@ -91,6 +91,7 @@ function rng(a) { return function () { a |= 0; a = a + 0x6D2B79F5 | 0; let t = M
 const QS = []; // {s:'toe'|'em', t, l, f:family, q, o:[[html,c]], e, fig}
 let fam = 0;
 function addQ(s, t, l, q, o, e, fig, where, family) {
+  if (fig && /^img:/.test(fig)) { const n = fig.slice(4); const p = path.join(__dirname, 'src/img', n + '.jpg'); if (!fs.existsSync(p)) errors.push(`${where}: сурет жоқ ${n}`); else fig = `<img alt="сұрақ суреті" style="max-width:100%;border-radius:8px" src="data:image/jpeg;base64,${fs.readFileSync(p).toString('base64')}">`; }
   const nc = o.filter(x => x[1]).length;
   if (s === 'toe' && (o.length !== 5 || nc !== 1)) errors.push(`${where}: ЭТН сұрағында 5 нұсқа/1 дұрыс болуы керек: ${q.slice(0, 60)}`);
   if (s === 'em' && (o.length < 5 || o.length > 8 || nc < 1 || nc > 4)) errors.push(`${where}: ЭМ сұрағында 5-8 нұсқа, 1-4 дұрыс: ${q.slice(0, 60)}`);
